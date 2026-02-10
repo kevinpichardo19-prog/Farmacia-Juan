@@ -1,0 +1,213 @@
+namespace ProgramcionObjetos
+{
+    using System;
+    using System.Collections.Generic;
+}
+class Program
+    {
+        static Dictionary<string, (int cantidad, double precio)> inventario =
+            new Dictionary<string, (int, double)>();
+
+        static double totalVentas = 0;
+
+        static void Main()
+        {
+            int opcion;
+
+            do
+            {
+                Console.WriteLine("\n--- FARMACIA JUAN ---");
+                Console.WriteLine("1. Registrar medicamento");
+                Console.WriteLine("2. Consultar inventario");
+                Console.WriteLine("3. Vender medicamento");
+                Console.WriteLine("4. Mostrar total ventas");
+                Console.WriteLine("5. Salir");
+                Console.Write("Seleccione una opción: ");
+
+                opcion = int.Parse(Console.ReadLine());
+
+                switch (opcion)
+                {
+                    case 1:
+                        Registrar();
+                        break;
+                    case 2:
+                        Consultar();
+                        break;
+                    case 3:
+                        Vender();
+                        break;
+                    case 4:
+                        MostrarTotal();
+                        break;
+                }
+
+            } while (opcion != 5);
+        }
+
+        static void Registrar()
+        {
+            Console.Write("Nombre del medicamento: ");
+            string nombre = Console.ReadLine();
+
+            Console.Write("Cantidad: ");
+            int cantidad = int.Parse(Console.ReadLine());
+
+            Console.Write("Precio: ");
+            double precio = double.Parse(Console.ReadLine());
+
+            inventario[nombre] = (cantidad, precio);
+            Console.WriteLine("Medicamento registrado.");
+        }
+
+        static void Consultar()
+        {
+            Console.WriteLine("\nInventario actual:");
+            foreach (var med in inventario)
+            {
+                Console.WriteLine($"{med.Key} - Cantidad: {med.Value.cantidad} - Precio: {med.Value.precio}");
+            }
+        }
+
+        static void Vender()
+        {
+            Console.Write("Medicamento a vender: ");
+            string nombre = Console.ReadLine();
+
+            if (inventario.ContainsKey(nombre))
+            {
+                Console.Write("Cantidad a vender: ");
+                int cant = int.Parse(Console.ReadLine());
+
+                var datos = inventario[nombre];
+
+                if (datos.cantidad >= cant)
+                {
+                    datos.cantidad -= cant;
+                    inventario[nombre] = datos;
+
+                    totalVentas += cant * datos.precio;
+                    Console.WriteLine("Venta realizada.");
+                }
+                else
+                {
+                    Console.WriteLine("No hay suficiente stock.");
+                }
+            }
+            else
+            {
+                Console.WriteLine("El medicamento no existe.");
+            }
+        }
+
+        static void MostrarTotal()
+        {
+            Console.WriteLine($"Total vendido hoy: {totalVentas}");
+        }
+    }namespace ProgramcionObjetos
+{
+    using System;
+    using System.Collections.Generic;
+}
+class Program
+    {
+        static Dictionary<string, (int cantidad, double precio)> inventario =
+            new Dictionary<string, (int, double)>();
+
+        static double totalVentas = 0;
+
+        static void Main()
+        {
+            int opcion;
+
+            do
+            {
+                Console.WriteLine("\n--- FARMACIA JUAN ---");
+                Console.WriteLine("1. Registrar medicamento");
+                Console.WriteLine("2. Consultar inventario");
+                Console.WriteLine("3. Vender medicamento");
+                Console.WriteLine("4. Mostrar total ventas");
+                Console.WriteLine("5. Salir");
+                Console.Write("Seleccione una opción: ");
+
+                opcion = int.Parse(Console.ReadLine());
+
+                switch (opcion)
+                {
+                    case 1:
+                        Registrar();
+                        break;
+                    case 2:
+                        Consultar();
+                        break;
+                    case 3:
+                        Vender();
+                        break;
+                    case 4:
+                        MostrarTotal();
+                        break;
+                }
+
+            } while (opcion != 5);
+        }
+
+        static void Registrar()
+        {
+            Console.Write("Nombre del medicamento: ");
+            string nombre = Console.ReadLine();
+
+            Console.Write("Cantidad: ");
+            int cantidad = int.Parse(Console.ReadLine());
+
+            Console.Write("Precio: ");
+            double precio = double.Parse(Console.ReadLine());
+
+            inventario[nombre] = (cantidad, precio);
+            Console.WriteLine("Medicamento registrado.");
+        }
+
+        static void Consultar()
+        {
+            Console.WriteLine("\nInventario actual:");
+            foreach (var med in inventario)
+            {
+                Console.WriteLine($"{med.Key} - Cantidad: {med.Value.cantidad} - Precio: {med.Value.precio}");
+            }
+        }
+
+        static void Vender()
+        {
+            Console.Write("Medicamento a vender: ");
+            string nombre = Console.ReadLine();
+
+            if (inventario.ContainsKey(nombre))
+            {
+                Console.Write("Cantidad a vender: ");
+                int cant = int.Parse(Console.ReadLine());
+
+                var datos = inventario[nombre];
+
+                if (datos.cantidad >= cant)
+                {
+                    datos.cantidad -= cant;
+                    inventario[nombre] = datos;
+
+                    totalVentas += cant * datos.precio;
+                    Console.WriteLine("Venta realizada.");
+                }
+                else
+                {
+                    Console.WriteLine("No hay suficiente stock.");
+                }
+            }
+            else
+            {
+                Console.WriteLine("El medicamento no existe.");
+            }
+        }
+
+        static void MostrarTotal()
+        {
+            Console.WriteLine($"Total vendido hoy: {totalVentas}");
+        }
+    }
